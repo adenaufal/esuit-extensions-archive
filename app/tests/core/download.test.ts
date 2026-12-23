@@ -34,7 +34,7 @@ describe('planning', () => {
       author: { id: null, handle: '../..\\evil', name: null, url: null },
       media: [image('https://cdn.test/a.PNG?x=1'), image('https://cdn.test/b', false), image('http://cdn.test/c.jpg'), image('https://cdn.test/a.PNG?x=1')],
     });
-    expect(planDownloads([item], 'My: export').map((p) => p.filename)).toEqual(['social-exporter/x/My- export/evil_9-9_1.png']);
+    expect(planDownloads([item], 'My: export').map((p) => p.filename)).toEqual(['postrow/x/My- export/evil_9-9_1.png']);
   });
 
   it('handles reserved, hidden and empty names', () => {

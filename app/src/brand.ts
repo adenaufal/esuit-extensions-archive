@@ -3,11 +3,11 @@
  * The manifest, UI titles and export filenames all read from here.
  */
 export const brand = {
-  name: 'Social Exporter',
+  name: 'Postrow',
   /** Lowercase, filename-safe. Used for export filenames. */
-  slug: 'social-exporter',
-  tagline: 'Save what you can already see.',
+  slug: 'postrow',
+  tagline: 'Every post, one row.',
   description: 'Export posts, comments and media from the social pages you open to CSV, Excel or JSON.',
   /** Accent colours. Both must keep 4.5:1 contrast with their paired text colour. */
-  accent: { light: '#0b6b5d', lightText: '#ffffff', dark: '#6fd6c3', darkText: '#06231e' },
+  accent: { light: '#8a5a00', lightText: '#ffffff', dark: '#f2b93b', darkText: '#2a1c00' },
 } as const;

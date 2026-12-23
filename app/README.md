@@ -1,4 +1,4 @@
-# Social Exporter (working name)
+# Postrow
 
 Chromium extension (Manifest V3) that saves the posts, comments and media on a social page you have open, then exports them to CSV, Excel or JSON.
 

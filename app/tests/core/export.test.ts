@@ -53,5 +53,5 @@ it('exports JSON unchanged with the right type', () => {
 
 it('builds a safe filename', () => {
   const session = { id: 's', platform: 'x' as const, label: 'Posts from @nasa/../é', pageUrl: '', startedAt: '2026-01-02T03:04:05Z', updatedAt: '', count: 1 };
-  expect(exportFilename(session, 'csv')).toBe('social-exporter_x_Posts-from-nasa-é_2026-01-02.csv');
+  expect(exportFilename(session, 'csv')).toBe('postrow_x_Posts-from-nasa-é_2026-01-02.csv');
 });

@@ -1,7 +1,7 @@
 import type { Item, PlatformId, Surface } from './types';
 
 /** window.postMessage envelope from the page-world interceptor to the collector. */
-export const PAGE_CHANNEL = 'sx:payload';
+export const PAGE_CHANNEL = 'postrow:payload';
 export interface PageMessage { channel: typeof PAGE_CHANNEL; url: string; body: string; pageUrl: string }
 
 export type RunState = 'idle' | 'running' | 'done' | 'error';
