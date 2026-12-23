@@ -1,0 +1,17 @@
+body { width: 360px; max-width: 100%; }
+header, footer { display: flex; align-items: center; gap: 8px; padding: 10px 16px; }
+header { font-weight: 650; }
+header img { display: block; }
+footer { border-top: 1px solid var(--line); }
+footer a { display: inline-flex; align-items: center; min-height: 24px; }
+main { display: grid; gap: 12px; padding: 8px 16px 18px; }
+h1 { font-size: 18px; }
+form { display: grid; gap: 12px; }
+.fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.fields > div { display: grid; gap: 4px; align-content: start; }
+.fields input, .fields select { width: 100%; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.actions > * { flex: 1; }
+.sites { columns: 2; padding-left: 18px; list-style: disc; }
+.count { font-size: 36px; line-height: 1.1; font-weight: 650; }
+.count span { font-size: 14px; font-weight: 400; color: var(--fg-muted); }

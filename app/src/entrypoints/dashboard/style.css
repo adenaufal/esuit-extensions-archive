@@ -1,0 +1,81 @@
+.shell { min-height: 100dvh; }
+aside { display: flex; flex-direction: column; gap: 16px; padding: 16px; background: var(--bg-side); }
+.brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 650; }
+aside nav { overflow-y: auto; max-height: 40dvh; margin: 0 -8px; padding: 0 8px 2px; }
+aside h2 { font-size: 14px; margin-bottom: 8px; }
+aside li + li { margin-top: 2px; }
+aside li a { display: grid; gap: 1px; padding: 8px 10px; border-radius: 5px; color: var(--fg); text-decoration: none; }
+aside li a:focus-visible { outline-offset: -2px; }
+aside .name { font-weight: 550; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+aside .meta { font-size: 13px; color: var(--fg-muted); }
+aside li a[aria-current] { background: var(--accent); color: var(--accent-text); }
+aside li a[aria-current] .meta { color: inherit; }
+aside li a[aria-current]:focus-visible { outline-color: var(--accent-text); outline-offset: -4px; }
+aside > button { align-self: start; }
+@media (hover: hover) { aside li a:not([aria-current]):hover { background: var(--bg-hover); } }
+
+main { display: flex; flex-direction: column; gap: 16px; min-width: 0; padding: 20px 24px; }
+main:focus { outline: none; }
+main h1 { font-size: 22px; }
+.message { display: grid; gap: 10px; justify-items: start; max-width: 60ch; }
+.session-head { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 12px; }
+.session-head > div { display: grid; gap: 4px; flex: 1 1 280px; }
+.session-head p a { display: inline-block; min-height: 24px; line-height: 24px; }
+
+.toolbar { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; }
+.toolbar form { display: flex; flex-wrap: wrap; gap: 12px; flex: 1 1 340px; }
+.field { display: grid; gap: 4px; }
+.field.grow { flex: 1 1 200px; }
+.group-label { font-weight: 550; }
+.joined { display: flex; }
+.joined button { border-radius: 0; }
+.joined button + button { border-left-color: var(--accent-text); }
+.joined button:disabled + button:disabled { border-left-color: var(--line); }
+.joined button:first-child { border-radius: 5px 0 0 5px; }
+.joined button:last-child { border-radius: 0 5px 5px 0; }
+.joined button:focus-visible { z-index: 1; }
+.joined button { position: relative; }
+.counts { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 16px; min-height: 34px; }
+
+.table-scroll { position: relative; overflow: auto; border-block: 1px solid var(--line); scroll-padding-top: 44px; }
+.table-scroll:focus-visible { outline-offset: -2px; }
+table { width: 100%; border-collapse: separate; border-spacing: 0; }
+th, td { padding: 8px 10px; text-align: start; vertical-align: top; }
+th { position: sticky; top: 0; z-index: 1; background: var(--bg-side); border-bottom: 1px solid var(--line); white-space: nowrap; font-weight: 600; }
+tbody tr + tr td { border-top: 1px solid var(--line); }
+.right { text-align: end; }
+.nowrap { white-space: nowrap; }
+.sub { display: block; font-size: 13px; color: var(--fg-muted); overflow-wrap: anywhere; }
+.author { min-width: 130px; max-width: 200px; overflow-wrap: anywhere; }
+.author a, .open { display: inline-block; padding-block: 2px; margin-block: -2px; }
+.text { min-width: 280px; }
+.text p { max-width: 75ch; white-space: pre-line; overflow-wrap: anywhere; }
+.clamp { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; }
+.more { min-height: 24px; padding: 2px 0; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: 2px; }
+.pager { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+
+.download { display: grid; gap: 8px; padding: 12px 14px; background: var(--bg-side); border-radius: 5px; }
+.download-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.download-row p { flex: 1 1 200px; overflow-wrap: anywhere; }
+.download summary { min-height: 24px; cursor: pointer; }
+.download ul { max-height: 160px; overflow: auto; }
+.download li { padding: 4px 0; }
+.url { overflow-wrap: anywhere; color: var(--fg-muted); }
+
+dialog { max-width: min(440px, calc(100vw - 32px)); padding: 20px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--fg); }
+dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+dialog h2 { font-size: 18px; }
+dialog p { margin-top: 8px; overflow-wrap: anywhere; }
+.dialog-actions { display: flex; flex-wrap: wrap; justify-content: end; gap: 8px; margin-top: 20px; }
+
+/* Panes scroll separately only when there is room. Zoomed and small windows scroll as one page. */
+@media (min-width: 900px) {
+  .shell { display: grid; grid-template-columns: 260px minmax(0, 1fr); }
+}
+@media (min-width: 900px) and (min-height: 600px) {
+  .shell { height: 100dvh; }
+  aside { min-height: 0; }
+  aside nav { flex: 0 1 auto; max-height: none; }
+  main { min-height: 0; overflow-y: auto; }
+  .table-scroll { flex: 0 1 auto; min-height: 260px; }
+}

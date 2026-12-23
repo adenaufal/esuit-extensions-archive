@@ -15,6 +15,8 @@ In 2026, the ESUIT service, website pages, payment subscriptions, and Chrome Web
 
 This is an archival repository. It is not an official continuation of ESUIT and does not provide a replacement subscription service.
 
+The [`app`](app) folder holds a separate, independently written extension that covers more sites. It shares no code with the archived files, which remain unmodified.
+
 ## Archived extensions
 
 | Extension                             | Platform  | Archived version |
